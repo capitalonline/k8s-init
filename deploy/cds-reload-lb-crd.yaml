@@ -1,3 +1,4 @@
+# 生产环境部署清单：OpenAPI / haproxy 网关均指向 https://cdsapi.capitalonline.net
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -754,10 +755,13 @@ spec:
         - name: HAPROXY_PROVIDER
           value: cdsapi
         - name: HAPROXY_API_URL
-          value: "http://cdsapi-gateway.gic.pre/openapi/lb"
+          value: "https://cdsapi.capitalonline.net/lb"
         - name: REL_POLL_INTERVAL
           value: 30s
-        image: registry-bj.capitalonline.net/cck/cck-reload-lb-operator:v0.1.7
+        # 告警 OpenAPI 生产地址（代码会拼接 /cck）
+        - name: OPENAPI_HOST
+          value: "https://cdsapi.capitalonline.net"
+        image: capitalonline/cck-reload-lb-operator:v0.1.10
         livenessProbe:
           httpGet:
             path: /healthz
@@ -796,8 +800,3 @@ spec:
       serviceAccountName: cck-reload-lb-operator-controller-manager
       terminationGracePeriodSeconds: 10
       volumes: []
-      hostAliases:
-        - ip: "106.3.136.106"
-          hostnames:
-            - cdsapi-gateway.gic.pre
-

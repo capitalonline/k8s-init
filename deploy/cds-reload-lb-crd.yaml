@@ -761,6 +761,9 @@ spec:
         # 告警 OpenAPI 生产地址（代码会拼接 /cck）
         - name: OPENAPI_HOST
           value: "https://cdsapi.capitalonline.net"
+        # Go GC 软上限，约为内存 limit 的 80%，给非堆内存留余量
+        - name: GOMEMLIMIT
+          value: "400MiB"
         image: capitalonline/cck-reload-lb-operator:v0.1.10
         livenessProbe:
           httpGet:
@@ -782,10 +785,10 @@ spec:
         resources:
           limits:
             cpu: 500m
-            memory: 256Mi
+            memory: 512Mi
           requests:
-            cpu: 50m
-            memory: 64Mi
+            cpu: 100m
+            memory: 128Mi
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:

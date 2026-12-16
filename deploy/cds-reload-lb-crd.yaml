@@ -764,7 +764,7 @@ spec:
         # Go GC 软上限，约为内存 limit 的 80%，给非堆内存留余量
         - name: GOMEMLIMIT
           value: "400MiB"
-        image: capitalonline/cck-reload-lb-operator:v0.1.10
+        image: capitalonline/cck-reload-lb-operator:v0.1.11
         livenessProbe:
           httpGet:
             path: /healthz
